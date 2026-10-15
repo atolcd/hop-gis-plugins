@@ -1,5 +1,7 @@
 package com.atolcd.hop.pipeline.transforms.gisfileinput;
 
+import org.apache.hop.metadata.api.HopMetadataProperty;
+
 /*
  * #%L
  * Apache Hop GIS Plugin
@@ -24,10 +26,15 @@ package com.atolcd.hop.pipeline.transforms.gisfileinput;
 
 public class GisInputFormatParameter {
 
+  @HopMetadataProperty(key = "key")
   private String key;
-  private Object value;
 
-  public GisInputFormatParameter(String key, Object value) {
+  @HopMetadataProperty(key = "value")
+  private String value;
+
+  public GisInputFormatParameter() {}
+
+  public GisInputFormatParameter(String key, String value) {
     this.key = key;
     this.value = value;
   }
@@ -36,7 +43,15 @@ public class GisInputFormatParameter {
     return key;
   }
 
-  public Object getValue() {
+  public void setKey(String key) {
+    this.key = key;
+  }
+
+  public String getValue() {
     return value;
+  }
+
+  public void setValue(String value) {
+    this.value = value;
   }
 }
