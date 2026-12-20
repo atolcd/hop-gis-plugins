@@ -34,6 +34,7 @@ import org.apache.hop.i18n.BaseMessages;
 import org.apache.hop.pipeline.PipelineMeta;
 import org.apache.hop.pipeline.transform.BaseTransformMeta;
 import org.apache.hop.pipeline.transform.ITransformDialog;
+import org.apache.hop.ui.core.dialog.BaseDialog;
 import org.apache.hop.ui.core.dialog.EnterSelectionDialog;
 import org.apache.hop.ui.core.dialog.EnterStringDialog;
 import org.apache.hop.ui.core.widget.ColumnInfo;
@@ -55,7 +56,6 @@ import org.eclipse.swt.layout.FormLayout;
 import org.eclipse.swt.widgets.Button;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Event;
-import org.eclipse.swt.widgets.FileDialog;
 import org.eclipse.swt.widgets.Group;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Listener;
@@ -268,16 +268,11 @@ public class GisFileInputDialog extends BaseTransformDialog implements ITransfor
                       .get(getFormatKey(wInputFormat.getText()))
                       .getExtensionsNames();
 
-              FileDialog dialog = new FileDialog(shell, SWT.OPEN);
-              dialog.setFilterExtensions(extensions);
-              dialog.setFilterNames(extensionsNames);
-              if (wFileName.getText() != null) {
-                dialog.setFileName(variables.resolve(wFileName.getText()));
-              }
-
-              if (dialog.open() != null) {
-                String str = dialog.getFilterPath() + Const.FILE_SEPARATOR + dialog.getFileName();
-                wFileName.setText(str);
+              String filename =
+                  BaseDialog.presentFileDialog(
+                      false, shell, wFileName, variables, extensions, extensionsNames, false);
+              if (filename != null) {
+                wFileName.setText(filename);
               }
             }
           }
